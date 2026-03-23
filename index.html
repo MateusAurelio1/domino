@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0d1f0d" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Dominó" />
+  <title>Dominó — Placar</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Mono:wght@400;500&family=Crimson+Pro:ital,wght@0,400;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Felt texture overlay -->
+  <div class="felt-noise"></div>
+
+  <!-- Header -->
+  <header class="app-header">
+    <div class="domino-icon">
+      <span class="pip"></span><div class="divider"></div><span class="pip"></span>
+    </div>
+    <h1>DOMINÓ</h1>
+    <button class="btn-reset" id="btnReset" title="Resetar Jogo">↺</button>
+  </header>
+
+  <!-- Win Banner -->
+  <div class="win-banner hidden" id="winBanner">
+    <div class="win-content">
+      <div class="win-emoji">🏆</div>
+      <p class="win-text" id="winText">Dupla A venceu!</p>
+      <button class="btn-new-game" id="btnNewGame">Nova Partida</button>
+    </div>
+  </div>
+
+  <!-- Meta info -->
+  <div class="meta-bar">
+    <span class="round-label">Rodada <span id="roundNum">1</span></span>
+    <span class="target-label">Meta: <span id="targetDisplay">100</span> pts</span>
+    <button class="btn-settings" id="btnSettings">⚙</button>
+  </div>
+
+  <!-- Settings Panel -->
+  <div class="settings-panel hidden" id="settingsPanel">
+    <label>Meta de pontos:
+      <input type="number" id="targetInput" value="100" min="50" max="500" step="10" />
+    </label>
+    <div class="team-names">
+      <label>Nome Dupla A: <input type="text" id="nameA" maxlength="12" placeholder="Dupla A" /></label>
+      <label>Nome Dupla B: <input type="text" id="nameB" maxlength="12" placeholder="Dupla B" /></label>
+    </div>
+    <button class="btn-save-settings" id="btnSaveSettings">Salvar</button>
+  </div>
+
+  <!-- Score Board -->
+  <main class="scoreboard">
+
+    <!-- Team A -->
+    <div class="team-card" id="cardA">
+      <div class="team-label">
+        <span class="team-dot dot-a"></span>
+        <span class="team-name" id="labelA">Dupla A</span>
+      </div>
+      <div class="score-display">
+        <span class="score-number" id="scoreA">0</span>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-bar" id="barA"></div>
+      </div>
+      <div class="point-buttons" id="btnsA">
+        <button class="pt-btn" data-team="A" data-pts="5">+5</button>
+        <button class="pt-btn" data-team="A" data-pts="10">+10</button>
+        <button class="pt-btn" data-team="A" data-pts="15">+15</button>
+        <button class="pt-btn" data-team="A" data-pts="20">+20</button>
+        <button class="pt-btn" data-team="A" data-pts="25">+25</button>
+        <button class="pt-btn" data-team="A" data-pts="30">+30</button>
+      </div>
+      <button class="btn-undo" data-team="A" id="undoA">↩ Desfazer</button>
+    </div>
+
+    <!-- VS Divider -->
+    <div class="vs-divider">
+      <div class="vs-line"></div>
+      <span class="vs-text">VS</span>
+      <div class="vs-line"></div>
+    </div>
+
+    <!-- Team B -->
+    <div class="team-card" id="cardB">
+      <div class="team-label">
+        <span class="team-dot dot-b"></span>
+        <span class="team-name" id="labelB">Dupla B</span>
+      </div>
+      <div class="score-display">
+        <span class="score-number" id="scoreB">0</span>
+      </div>
+      <div class="score-bar-wrap">
+        <div class="score-bar bar-b" id="barB"></div>
+      </div>
+      <div class="point-buttons" id="btnsB">
+        <button class="pt-btn btn-b" data-team="B" data-pts="5">+5</button>
+        <button class="pt-btn btn-b" data-team="B" data-pts="10">+10</button>
+        <button class="pt-btn btn-b" data-team="B" data-pts="15">+15</button>
+        <button class="pt-btn btn-b" data-team="B" data-pts="20">+20</button>
+        <button class="pt-btn btn-b" data-team="B" data-pts="25">+25</button>
+        <button class="pt-btn btn-b" data-team="B" data-pts="30">+30</button>
+      </div>
+      <button class="btn-undo" data-team="B" id="undoB">↩ Desfazer</button>
+    </div>
+
+  </main>
+
+  <!-- History Log -->
+  <section class="history-section">
+    <h2 class="history-title">📋 Histórico</h2>
+    <ul class="history-list" id="historyList">
+      <li class="history-empty">Nenhuma jogada ainda…</li>
+    </ul>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

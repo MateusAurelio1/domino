@@ -1,0 +1,17 @@
+{
+  "name": "Dominó Placar",
+  "short_name": "Dominó",
+  "description": "Placar para duplas no dominó",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0d1f0d",
+  "theme_color": "#0d1f0d",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='32' fill='%230d1f0d'/%3E%3Crect x='56' y='24' width='80' height='144' rx='12' fill='%23f5f0e8'/%3E%3Ccircle cx='96' cy='58' r='10' fill='%231a1a1a'/%3E%3Ccircle cx='96' cy='134' r='10' fill='%231a1a1a'/%3E%3Crect x='56' y='88' width='80' height='4' fill='%23999'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}
